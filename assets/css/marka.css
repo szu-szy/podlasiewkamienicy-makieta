@@ -1,0 +1,109 @@
+/* Nowa marka: sowa hotelu, nazwa, menu boczne */
+@font-face { font-family: 'Germania One'; font-weight: 400; font-display: swap; src: url('../fonts/germania-one.woff2') format('woff2'); }
+:root { --brand: 'Germania One', 'Cormorant Garamond', serif; --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
+body { font-variant-numeric: lining-nums; }
+
+/* Sowa z logo */
+.owl { display: block; overflow: visible; }
+.owl__eye { transform-box: fill-box; transform-origin: center; }
+.owl__pupil { transition: transform 0.25s var(--ease); }
+.owl.is-blink .owl__eye { animation: blink 0.28s ease-in-out; }
+@keyframes blink { 50% { transform: scaleY(0.06); } }
+
+
+.brand { gap: 14px; }
+.brand__owl { width: 70px; height: auto; }
+.brand__name { display: flex; flex-direction: column; padding: 0; border: 0; font-family: var(--brand); font-style: normal; font-weight: 400; font-size: 23px; line-height: 1; color: var(--gold); }
+.site-footer__owl { width: 132px; height: auto; color: var(--gold); }
+.site-footer__name { font-family: var(--brand); font-style: normal; font-weight: 400; font-size: 34px; line-height: 1; color: var(--gold); }
+.map__pin { display: grid; place-items: center; width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--gold); border: 0; box-shadow: none; color: var(--ink); }
+.map__owl { width: 54px; height: auto; --owl-hole: var(--gold); }
+.map__tag { top: calc(50% - 98px); }
+
+.cross, .cross::before {
+  position: absolute; left: 50%; top: 50%; width: 22px; height: 1.5px; margin: -0.75px 0 0 -11px;
+  background: currentColor; transform: rotate(45deg); content: "";
+}
+.cross::before { left: 0; top: 0; margin: 0; transform: rotate(-90deg); }
+
+.menu-toggle, .drawer__close {
+  position: relative; flex-shrink: 0; width: 50px; height: 50px; padding: 0;
+  background: var(--ink); border: 1px solid var(--gold); color: var(--gold);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.menu-toggle { display: none; }
+.menu-toggle:hover, .drawer__close:hover { background: var(--gold); color: var(--ink); }
+.menu-toggle__bars, .menu-toggle__bars::before { position: absolute; left: 14px; width: 20px; height: 1.5px; background: currentColor; content: ""; }
+.menu-toggle__bars { top: 20px; }
+.menu-toggle__bars::before { left: 0; top: 8px; width: 13px; transition: width 0.3s var(--ease); }
+.menu-toggle:hover .menu-toggle__bars::before { width: 20px; }
+
+/* Drawer: tablet ze zdjęciem kamienicy, telefon na pełny ekran */
+.drawer { position: fixed; inset: 0; z-index: 100; visibility: hidden; transition: visibility 0s 0.6s; }
+.drawer.is-open { visibility: visible; transition-delay: 0s; }
+.drawer[hidden] { display: none; }
+.drawer__backdrop { position: absolute; inset: 0; background: #05090a; opacity: 0; transition: opacity 0.5s var(--ease); }
+.drawer.is-open .drawer__backdrop { opacity: 0.7; }
+.drawer__panel {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  background: var(--ink); clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.drawer.is-open .drawer__panel { clip-path: inset(0); }
+.drawer__photo { display: none; overflow: hidden; }
+.drawer__photo img { width: 100%; height: 100%; object-fit: cover; scale: 1.15; transition: scale 1.4s var(--ease-out); }
+.drawer.is-open .drawer__photo img { scale: 1; }
+.drawer__body {
+  display: flex; flex-direction: column; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 0 var(--gutter) calc(24px + env(safe-area-inset-bottom));
+}
+.drawer__top { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; height: var(--header-h); }
+.drawer__nav { margin-block: auto; padding-block: 20px; }
+.drawer__list li { overflow: hidden; border-bottom: 1px solid var(--line-dark); }
+.drawer__list a {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: clamp(9px, 1.7svh, 18px) 0 clamp(7px, 1.4svh, 15px);
+  font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 5svh, 46px); line-height: 1.1;
+  text-decoration: none;
+  transform: translateY(105%); transition: transform 0.7s var(--ease-out), color 0.25s var(--ease), padding 0.35s var(--ease);
+}
+.drawer__list a::after { content: "→"; font-family: var(--sans); font-size: 22px; font-weight: 400; color: var(--gold); }
+.drawer__list a:hover, .drawer__list a[aria-current="true"] { color: var(--gold); padding-left: 10px; }
+.drawer.is-open .drawer__list a { transform: none; }
+.drawer.is-open .drawer__list li:nth-child(1) a { transition-delay: 0.22s, 0s, 0s; }
+.drawer.is-open .drawer__list li:nth-child(2) a { transition-delay: 0.27s, 0s, 0s; }
+.drawer.is-open .drawer__list li:nth-child(3) a { transition-delay: 0.32s, 0s, 0s; }
+.drawer.is-open .drawer__list li:nth-child(4) a { transition-delay: 0.37s, 0s, 0s; }
+.drawer.is-open .drawer__list li:nth-child(5) a { transition-delay: 0.42s, 0s, 0s; }
+.drawer.is-open .drawer__list li:nth-child(6) a { transition-delay: 0.47s, 0s, 0s; }
+.drawer__bottom { flex-shrink: 0; opacity: 0; transform: translateY(16px); transition: opacity 0.5s var(--ease), transform 0.6s var(--ease-out); }
+.drawer.is-open .drawer__bottom { opacity: 1; transform: none; transition-delay: 0.5s; }
+.drawer__info { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 20px; margin-top: 16px; font-size: 16px; line-height: 1.45; }
+.drawer__info p { margin: 0; text-align: right; }
+.drawer__phone { grid-row: span 2; font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.2; color: var(--gold); text-decoration: none; white-space: nowrap; }
+
+@media (min-width: 700px) and (min-height: 560px) {
+  .drawer__panel { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); }
+  .drawer__photo { display: block; }
+  .drawer__body { padding-bottom: 40px; }
+}
+@media (max-width: 379px) {
+  .drawer__info { grid-template-columns: minmax(0, 1fr); }
+  .drawer__info p { text-align: left; }
+}
+@media (max-height: 480px) { .drawer__list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; } }
+
+
+@media (max-width: 1240px) { .menu-toggle { display: block; } }
+@media (max-width: 720px) {
+  .brand { gap: 11px; }
+  .brand__owl { width: 56px; }
+  .brand__name { padding: 0; font-size: 20px; }
+}
+@media (max-height: 700px) {
+  .drawer__nav { padding-block: 8px; }
+  .drawer__list a { padding-block: 8px; font-size: 25px; }
+  .drawer__bottom .btn { min-height: 48px; padding-block: 12px 10px; }
+  .drawer__info { margin-top: 10px; }
+}
